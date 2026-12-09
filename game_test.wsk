@@ -7,6 +7,15 @@ throwSkittlePoint := describe("投擲してスキットルを１本倒す",
     (pin, point) := c
 
     test("{pin} のスキットルを倒したとき {point}点獲得する", fn() {
-      assertEq(throw(pin), point)
+      assertEq(throw([pin]), point)
+    })
+  }))
+
+throwSkittlesPoint := describe("投擲してスキットルを複数本倒す",
+  map([([One, Two], 2), ([One, Two, Three], 3)], fn(c) {
+    (pins, point) := c
+
+    test("{pins}を倒したとき {point}点獲得する", fn() {
+      assertEq(throw(pins), point)
     })
   }))

@@ -14,6 +14,9 @@ type Skittle struct {
 }
 
 
-fn throw(s Skittle) Int {
-  skittleCode(s)
+fn throw(s List[Skittle]) Int {
+  match s {
+    [s] => skittleCode(s),
+    _ => len(s)
+  }
 }
